@@ -1,0 +1,280 @@
+/* ==========================================
+   NETFLIX INSPIRED STYLES
+   ========================================== */
+
+/* Reset e Variáveis */
+:root {
+    --netflix-red: #E50914; /* Cor principal, usado para destaques e foco */
+    --dark-bg: #141414; /* Fundo escuro padrão da página */
+    --dark-secondary: #221f1f; /* Tom de fundo secundário para elementos internos */
+    --light-text: #ffffff; /* Cor do texto principal */
+    --gray-text: #808080; /* Cor de texto secundária/placeholder */
+    --transition: all 0.3s ease; /* Movimento suave em transições animadas */
+}
+
+* {
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove padding padrão */
+    box-sizing: border-box; /* Inclui padding e border no tamanho total */
+}
+
+/* Body e Estrutura Geral */
+body {
+    background-color: var(--dark-bg); /* Cor de fundo da página */
+    color: var(--light-text); /* Cor do texto */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte legível */
+    line-height: 1.6; /* Altura de linha para leitura */
+    font-size: 14px; /* Base do tamanho de texto */
+}
+
+/* Main Content */
+main {
+    min-height: 100vh; /* Garante altura mínima de tela cheia */
+    padding: 40px 20px; /* Espaçamento interno ao redor do conteúdo */
+}
+
+/* Section */
+section {
+    max-width: 1200px; /* Limita largura para melhorar leitura */
+    margin: 0 auto; /* Centraliza horizontalmente */
+}
+
+/* Heading */
+h1 {
+    font-size: 48px; /* Tamanho grande para título */
+    font-weight: 700; /* Negrito */
+    margin-bottom: 50px; /* Espaço abaixo do título */
+    text-align: center; /* Centralizado */
+    letter-spacing: 1px; /* Espaço entre letras */
+    animation: fadeInDown 0.8s ease; /* Animação de entrada */
+}
+
+/* Container de Perfis */
+.container {
+    display: grid; /* Layout em grade */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Colunas adaptáveis */
+    gap: 30px; /* Espaçamento entre itens */
+    justify-items: center; /* Centraliza cada grid item */
+}
+
+/* Cards de Perfil */
+.profile {
+    cursor: pointer; /* Indica clicável */
+    transition: var(--transition); /* Transição suave em hover */
+}
+
+.profile figure {
+    position: relative; /* Permite elemento absoluto dentro */
+    overflow: hidden; /* Corta conteúdo excedente */
+    border-radius: 8px; /* Cantos arredondados */
+    max-width: 200px; /* Largura máxima do card */
+}
+
+.profile img {
+    width: 100%; /* Usa toda largura do container */
+    height: auto; /* Mantém proporção da imagem */
+    display: block; /* Remove espaço de linha */
+    transition: var(--transition); /* Transição suave de hover */
+    border-radius: 8px; /* Cantos arredondados iguais à figura */
+}
+
+.profile:hover img {
+    transform: scale(1.05); /* Leve zoom no hover */
+    filter: brightness(0.8); /* Escurece imagem para efeito */
+}
+
+/* Figcaption (Legenda do Perfil) */
+figcaption {
+    position: absolute; /* Posiciona em relação ao figure */
+    bottom: 0; /* Fixa na base */
+    left: 0; /* Alinha à esquerda */
+    right: 0; /* Alinha à direita */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent); /* Sobreposição suave */
+    padding: 20px; /* Espaçamento interno */
+    text-align: center; /* Texto centralizado */
+    transform: translateY(20px); /* Ajusta para animação de aparecer */
+    opacity: 0; /* Inicialmente invisível */
+    transition: var(--transition); /* Animação suave de transição */
+    font-size: 16px; /* Tamanho de texto da legenda */
+    font-weight: 600; /* Legenda com peso para destaque */
+}
+
+.profile:hover figcaption {
+    transform: translateY(0); /* Move para posição visível */
+    opacity: 1; /* Torna visível */
+}
+
+
+/* Animação de Entrada */
+@keyframes fadeInDown {
+    from {
+        opacity: 0; /* Começa transparente */
+        transform: translateY(-30px); /* Vem de cima */
+    }
+    to {
+        opacity: 1; /* Final opacidade total */
+        transform: translateY(0); /* Posição final */
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 32px; /* Reduz tamanho do título em tablet */
+        margin-bottom: 30px; /* Reduz espaçamento */
+    }
+
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Ajusta colunas para tamanhos menores */
+        gap: 20px; /* Menos gap */
+    }
+
+    main {
+        padding: 30px 15px; /* Mais compactado */
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 24px; /* Título adaptado ao mobile */
+        margin-bottom: 20px; /* Dentro do espaço disponível */
+    }
+
+    .container {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em mobile */
+        gap: 15px; /* Gap reduzido */
+    }
+
+    main {
+        padding: 20px 10px; /* Espaçamento mobile */
+    }
+}
+
+/* Efeito de Foco para Acessibilidade */
+.profile:focus-visible {
+    outline: 3px solid var(--netflix-red); /* Destaque de foco facilmente visível */
+    outline-offset: 5px; /* Espaça o contorno do elemento */
+    border-radius: 8px; /* Mantém borda arredondada */
+}
+
+/* Scroll fluido */
+html {
+    scroll-behavior: smooth; /* Rolagem suave ao navegar por âncoras */
+}
+
+/* ==========================================
+   LISTA DE FILMES - ESTILO NETFLIX
+   ========================================== */
+
+.movies-list {
+    list-style: none; /* Remove marcadores da lista */
+    display: grid; /* Layout em grade */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Colunas responsivas */
+    gap: 20px; /* Espaçamento entre cards */
+    padding: 0; /* Remove padding padrão */
+    margin: 40px 0; /* Espaçamento vertical */
+}
+
+.movie-item {
+    background-color: var(--dark-secondary); /* Fundo escuro para cards */
+    border-radius: 8px; /* Cantos arredondados */
+    overflow: hidden; /* Corta conteúdo excedente */
+    transition: var(--transition); /* Transição suave */
+    cursor: pointer; /* Mostra clicável */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra sutil */
+}
+
+.movie-item:hover {
+    transform: scale(1.05); /* Leve zoom no hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Sombra mais intensa */
+}
+
+.movie-item figure {
+    position: relative; /* Permite posicionamento absoluto */
+    margin: 0; /* Remove margem */
+}
+
+.movie-item img {
+    width: 100%; /* Usa toda largura */
+    height: 400px; /* Altura fixa para consistência */
+    object-fit: cover; /* Corta imagem para caber */
+    display: block; /* Remove espaço de linha */
+    transition: var(--transition); /* Transição suave */
+}
+
+.movie-item:hover img {
+    filter: brightness(0.8); /* Escurece imagem no hover */
+}
+
+.movie-item figcaption {
+    position: absolute; /* Posiciona sobre a imagem */
+    bottom: 0; /* Fixa na base */
+    left: 0; /* Alinha à esquerda */
+    right: 0; /* Alinha à direita */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent); /* Gradiente escuro */
+    padding: 20px; /* Espaçamento interno */
+    opacity: 0; /* Inicialmente invisível */
+    transform: translateY(20px); /* Ajusta para animação */
+    transition: var(--transition); /* Animação suave */
+}
+
+.movie-item:hover figcaption {
+    opacity: 1; /* Torna visível no hover */
+    transform: translateY(0); /* Move para posição final */
+}
+
+.movie-item h3 {
+    font-size: 18px; /* Tamanho do título */
+    font-weight: 600; /* Semi-negrito */
+    margin-bottom: 8px; /* Espaço abaixo */
+    color: var(--light-text); /* Cor do texto */
+}
+
+.movie-item a {
+    display: inline-block; /* Comportamento de botão */
+    background-color: var(--netflix-red); /* Cor vermelha Netflix */
+    color: var(--light-text); /* Texto branco */
+    text-decoration: none; /* Remove sublinhado */
+    padding: 8px 16px; /* Espaçamento interno */
+    border-radius: 4px; /* Cantos arredondados */
+    font-size: 14px; /* Tamanho do texto */
+    font-weight: 500; /* Peso médio */
+    transition: var(--transition); /* Transição suave */
+}
+
+.movie-item a:hover {
+    background-color: #ff1212; /* Vermelho mais claro no hover */
+    transform: scale(1.05); /* Leve zoom */
+}
+
+/* Responsividade para Lista de Filmes */
+@media (max-width: 768px) {
+    .movies-list {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* Colunas menores */
+        gap: 15px; /* Gap reduzido */
+    }
+
+    .movie-item img {
+        height: 320px; /* Altura menor em tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .movies-list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Colunas ainda menores */
+        gap: 12px; /* Gap mínimo */
+    }
+
+    .movie-item img {
+        height: 280px; /* Altura compacta em mobile */
+    }
+
+    .movie-item h3 {
+        font-size: 16px; /* Título menor */
+    }
+
+    .movie-item a {
+        padding: 6px 12px; /* Botão menor */
+        font-size: 12px; /* Texto menor */
+    }
+}
