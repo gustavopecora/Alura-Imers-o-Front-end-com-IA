@@ -12,10 +12,41 @@
     --transition: all 0.3s ease; /* Movimento suave em transições animadas */
 }
 
+/* Tema Light Mode */
+html:not(.dark-mode) {
+    --netflix-red: #E50914; /* Cor principal vermelha Netflix */
+    --dark-bg: #f5f5f5; /* Fundo claro cinza */
+    --dark-secondary: #ffffff; /* Fundo secundário branco */
+    --light-text: #1a1a1a; /* Texto escuro */
+    --gray-text: #666666; /* Texto cinza */
+}
+
+/* Tema Dark Mode (padrão) */
+html.dark-mode {
+    --netflix-red: #E50914; /* Cor principal vermelha Netflix */
+    --dark-bg: #141414; /* Fundo escuro */
+    --dark-secondary: #221f1f; /* Tom de fundo secundário escuro */
+    --light-text: #ffffff; /* Texto branco */
+    --gray-text: #808080; /* Texto cinza */
+}
+
 * {
     margin: 0; /* Remove margem padrão */
     padding: 0; /* Remove padding padrão */
     box-sizing: border-box; /* Inclui padding e border no tamanho total */
+}
+
+/* Estilos de Listas Semânticas */
+ul {
+    list-style: none; /* Remove bullets da lista não ordenada */
+}
+
+ol {
+    list-style: none; /* Remove números da lista ordenada */
+}
+
+ul > li {
+    width: 100%; /* Item de lista ocupa toda largura */
 }
 
 /* Body e Estrutura Geral */
@@ -25,12 +56,48 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte legível */
     line-height: 1.6; /* Altura de linha para leitura */
     font-size: 14px; /* Base do tamanho de texto */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave ao alternar tema */
+}
+
+/* Botão de Alternar Tema Dark/Light Mode */
+.theme-toggle {
+    position: fixed; /* Posicionamento fixo na tela */
+    top: 20px; /* Distância do topo */
+    right: 20px; /* Distância da direita */
+    z-index: 1000; /* Fica acima de outros elementos */
+    background: var(--netflix-red); /* Fundo vermelho Netflix */
+    border: none; /* Remove borda padrão */
+    border-radius: 50%; /* Forma circular */
+    width: 50px; /* Largura do botão */
+    height: 50px; /* Altura do botão */
+    font-size: 24px; /* Tamanho do ícone */
+    cursor: pointer; /* Cursor de clique */
+    display: flex; /* Layout flexível */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    transition: var(--transition); /* Transição suave em interações */
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.5); /* Sombra do botão */
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1); /* Aumenta o tamanho ao passar mouse */
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.7); /* Sombra maior no hover */
+}
+
+.theme-toggle:active {
+    transform: scale(0.95); /* Reduz o tamanho ao clicar */
+}
+
+.theme-icon {
+    display: block; /* Ícone em bloco */
+    line-height: 1; /* Remove altura de linha extra */
 }
 
 /* Main Content */
 main {
     min-height: 100vh; /* Garante altura mínima de tela cheia */
     padding: 40px 20px; /* Espaçamento interno ao redor do conteúdo */
+    transition: background-color 0.3s ease; /* Transição suave de cor de fundo */
 }
 
 /* Section */
@@ -52,8 +119,8 @@ h1 {
 /* Container de Perfis */
 .container {
     display: grid; /* Layout em grade */
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Colunas adaptáveis */
-    gap: 30px; /* Espaçamento entre itens */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Colunas adaptáveis e maiores */
+    gap: 40px; /* Espaçamento entre itens */
     justify-items: center; /* Centraliza cada grid item */
 }
 
@@ -61,26 +128,39 @@ h1 {
 .profile {
     cursor: pointer; /* Indica clicável */
     transition: var(--transition); /* Transição suave em hover */
+    transform: translateY(0); /* Para animação de hover */
+}
+
+.profile:hover {
+    transform: translateY(-10px); /* Efeito de elevação no hover */
 }
 
 .profile figure {
     position: relative; /* Permite elemento absoluto dentro */
     overflow: hidden; /* Corta conteúdo excedente */
-    border-radius: 8px; /* Cantos arredondados */
-    max-width: 200px; /* Largura máxima do card */
+    border-radius: 12px; /* Cantos arredondados maiores */
+    max-width: 280px; /* Largura máxima do card aumentada */
+    width: 100%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); /* Sombra profunda */
+    transition: var(--transition); /* Transição suave */
+}
+
+.profile:hover figure {
+    box-shadow: 0 12px 32px rgba(229, 9, 20, 0.3); /* Sombra com cor Netflix no hover */
 }
 
 .profile img {
     width: 100%; /* Usa toda largura do container */
-    height: auto; /* Mantém proporção da imagem */
+    height: 400px; /* Altura fixa para proporção consistente */
+    object-fit: cover; /* Cobre a área sem distorcer */
     display: block; /* Remove espaço de linha */
     transition: var(--transition); /* Transição suave de hover */
-    border-radius: 8px; /* Cantos arredondados iguais à figura */
+    border-radius: 12px; /* Cantos arredondados iguais à figura */
 }
 
 .profile:hover img {
-    transform: scale(1.05); /* Leve zoom no hover */
-    filter: brightness(0.8); /* Escurece imagem para efeito */
+    transform: scale(1.08); /* Zoom mais pronunciado no hover */
+    filter: brightness(0.75); /* Escurece imagem para efeito */
 }
 
 /* Figcaption (Legenda do Perfil) */
@@ -89,14 +169,20 @@ figcaption {
     bottom: 0; /* Fixa na base */
     left: 0; /* Alinha à esquerda */
     right: 0; /* Alinha à direita */
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent); /* Sobreposição suave */
-    padding: 20px; /* Espaçamento interno */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.6), transparent); /* Sobreposição mais forte */
+    padding: 30px 20px 20px; /* Espaçamento interno aumentado */
     text-align: center; /* Texto centralizado */
-    transform: translateY(20px); /* Ajusta para animação de aparecer */
+    transform: translateY(30px); /* Ajusta para animação de aparecer */
     opacity: 0; /* Inicialmente invisível */
     transition: var(--transition); /* Animação suave de transição */
-    font-size: 16px; /* Tamanho de texto da legenda */
-    font-weight: 600; /* Legenda com peso para destaque */
+    font-size: 30px; /* Tamanho de texto da legenda maior */
+    font-weight: 720; /* Legenda com peso para destaque */
+    letter-spacing: 0.5px; /* Espaço entre letras */
+}
+
+.profile:hover figcaption {
+    transform: translateY(0); /* Aparece no hover */
+    opacity: 1; /* Fica visível */
 }
 
 .profile:hover figcaption {
@@ -117,44 +203,234 @@ figcaption {
     }
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
+/* ==========================================
+   RESPONSIVIDADE - DIFERENTES DEVICES
+   ========================================== */
+
+/* DESKTOP Grande (1200px+) - Padrão */
+@media (min-width: 1200px) {
+    main {
+        padding: 60px 40px; /* Espaçamento amplo para desktop */
+    }
+
     h1 {
-        font-size: 32px; /* Reduz tamanho do título em tablet */
-        margin-bottom: 30px; /* Reduz espaçamento */
+        font-size: 48px; /* Título grande no desktop */
+        margin-bottom: 50px; /* Espaço generoso abaixo do título */
     }
 
     .container {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Ajusta colunas para tamanhos menores */
-        gap: 20px; /* Menos gap */
+        grid-template-columns: repeat(4, 1fr); /* 4 colunas iguais para 4 perfis */
+        gap: 40px; /* Grande espaçamento entre cards */
     }
 
-    main {
-        padding: 30px 15px; /* Mais compactado */
+    .profile img {
+        height: 400px; /* Imagens com altura máxima */
+    }
+
+    figcaption {
+        font-size: 18px; /* Legenda maior no desktop */
+        padding: 30px 20px 20px; /* Espaçamento generoso da legenda */
     }
 }
 
-@media (max-width: 480px) {
+/* TABLET (768px - 1199px) */
+@media (min-width: 768px) and (max-width: 1199px) {
+    main {
+        padding: 40px 25px; /* Espaçamento moderado para tablet */
+    }
+
     h1 {
-        font-size: 24px; /* Título adaptado ao mobile */
-        margin-bottom: 20px; /* Dentro do espaço disponível */
+        font-size: 36px; /* Título reduzido para tablet */
+        margin-bottom: 35px; /* Espaço reduzido abaixo do título */
+    }
+
+    .theme-toggle {
+        width: 45px; /* Botão um pouco menor em tablet */
+        height: 45px; /* Botão um pouco menor em tablet */
+        font-size: 20px; /* Ícone menor em tablet */
+    }
+
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* Colunas responsivas em tablet */
+        gap: 30px; /* Espaçamento moderado entre cards */
+    }
+
+    .profile img {
+        height: 340px; /* Altura reduzida das imagens */
+    }
+
+    .profile:hover {
+        transform: translateY(-8px); /* Elevação suave no hover */
+    }
+
+    figcaption {
+        font-size: 16px; /* Legenda moderada para tablet */
+        padding: 25px 15px 15px; /* Espaçamento reduzido da legenda */
+    }
+}
+
+/* CELULAR Grande (481px - 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+    main {
+        padding: 30px 15px; /* Espaçamento compacto para celular grande */
+    }
+
+    h1 {
+        font-size: 28px; /* Título adaptado para celular */
+        margin-bottom: 25px; /* Espaço reduzido abaixo do título */
+        letter-spacing: 0.5px; /* Reduz espaçamento de letras */
+    }
+
+    .theme-toggle {
+        top: 15px; /* Posição ajustada para celular */
+        right: 15px; /* Posição ajustada para celular */
+        width: 45px; /* Botão menor em celular */
+        height: 45px; /* Botão menor em celular */
+        font-size: 20px; /* Ícone menor */
+    }
+
+    .container {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em celular grande */
+        gap: 20px; /* Espaçamento reduzido entre cards */
+    }
+
+    .profile img {
+        height: 280px; /* Altura menor das imagens */
+    }
+
+    .profile:hover {
+        transform: translateY(-5px); /* Elevação suave reduzida */
+    }
+
+    .profile:hover img {
+        transform: scale(1.05); /* Zoom menos pronunciado em celular */
+    }
+
+    figcaption {
+        font-size: 14px; /* Legenda menor para celular */
+        padding: 20px 12px 12px; /* Espaçamento reduzido da legenda */
+        font-weight: 600; /* Peso adequado para tela pequena */
+    }
+
+    .profile figure {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); /* Sombra reduzida */
+    }
+
+    .profile:hover figure {
+        box-shadow: 0 8px 20px rgba(229, 9, 20, 0.25); /* Sombra hover suave */
+    }
+}
+
+/* CELULAR Pequeno (320px - 480px) */
+@media (max-width: 480px) {
+    body {
+        font-size: 13px; /* Fonte menor para tela pequena */
+    }
+
+    main {
+        padding: 20px 12px; /* Espaçamento mínimo para celular */
+        min-height: auto; /* Remove altura mínima em mobile */
+    }
+
+    h1 {
+        font-size: 22px; /* Título muito reduzido */
+        margin-bottom: 20px; /* Espaço mínimo abaixo do título */
+        letter-spacing: 0px; /* Sem espaçamento entre letras */
+    }
+
+    .theme-toggle {
+        top: 12px; /* Botão mais próximo do topo em mobile pequeno */
+        right: 12px; /* Botão mais próximo da direita em mobile pequeno */
+        width: 40px; /* Botão compacto para celular pequeno */
+        height: 40px; /* Botão compacto para celular pequeno */
+        font-size: 18px; /* Ícone menor */
+    }
+
+    section {
+        max-width: 100%; /* Seção ocupa 100% da largura */
     }
 
     .container {
         grid-template-columns: repeat(2, 1fr); /* 2 colunas em mobile */
-        gap: 15px; /* Gap reduzido */
+        gap: 12px; /* Espaçamento mínimo entre cards */
     }
 
+    .profile {
+        width: 100%; /* Perfil ocupa 100% da coluna */
+    }
+
+    .profile figure {
+        max-width: 100%; /* Figura ocupa 100% da largura */
+        border-radius: 8px; /* Cantos arredondados menores */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Sombra sutil */
+    }
+
+    .profile:hover {
+        transform: translateY(-3px); /* Elevação mínima */
+    }
+
+    .profile img {
+        height: 200px; /* Altura mínima das imagens */
+        border-radius: 8px; /* Cantos arredondados */
+    }
+
+    .profile:hover img {
+        transform: scale(1.03); /* Zoom muito sutil */
+        filter: brightness(0.7); /* Escurece imagem */
+    }
+
+    figcaption {
+        font-size: 12px; /* Legenda muito pequena */
+        padding: 15px 10px 10px; /* Espaçamento mínimo */
+        font-weight: 600; /* Peso adequado */
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5), transparent); /* Gradiente para legibilidade */
+    }
+
+    .profile:hover figcaption {
+        transform: translateY(0); /* Move legenda para cima */
+        opacity: 1; /* Torna visível */
+    }
+}
+
+/* CELULAR ULTRA PEQUENO (até 360px) */
+@media (max-width: 360px) {
     main {
-        padding: 20px 10px; /* Espaçamento mobile */
+        padding: 15px 8px; /* Espaçamento extremamente reduzido */
+    }
+
+    h1 {
+        font-size: 18px; /* Título extremamente pequeno */
+        margin-bottom: 15px; /* Espaço mínimo abaixo do título */
+    }
+
+    .theme-toggle {
+        top: 10px; /* Botão no canto superior */
+        right: 10px; /* Botão no canto superior direito */
+        width: 38px; /* Botão muito compacto */
+        height: 38px; /* Botão muito compacto */
+        font-size: 16px; /* Ícone muito pequeno */
+    }
+
+    .container {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+        gap: 10px; /* Gap mínimo entre cards */
+    }
+
+    .profile img {
+        height: 160px; /* Altura extremamente pequena */
+    }
+
+    figcaption {
+        font-size: 11px; /* Legenda minúscula */
+        padding: 12px 8px 8px; /* Espaçamento mínimo */
     }
 }
 
 /* Efeito de Foco para Acessibilidade */
 .profile:focus-visible {
-    outline: 3px solid var(--netflix-red); /* Destaque de foco facilmente visível */
-    outline-offset: 5px; /* Espaça o contorno do elemento */
-    border-radius: 8px; /* Mantém borda arredondada */
+    outline: 3px solid var(--netflix-red); /* Contorno vermelho para foco */
+    outline-offset: 5px; /* Espaço entre o elemento e o contorno */
+    border-radius: 8px; /* Cantos arredondados no contorno */
 }
 
 /* Scroll fluido */
@@ -163,118 +439,34 @@ html {
 }
 
 /* ==========================================
-   LISTA DE FILMES - ESTILO NETFLIX
+   OTIMIZAÇÃO PARA DISPOSITIVOS TOUCH
    ========================================== */
 
-.movies-list {
-    list-style: none; /* Remove marcadores da lista */
-    display: grid; /* Layout em grade */
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Colunas responsivas */
-    gap: 20px; /* Espaçamento entre cards */
-    padding: 0; /* Remove padding padrão */
-    margin: 40px 0; /* Espaçamento vertical */
-}
-
-.movie-item {
-    background-color: var(--dark-secondary); /* Fundo escuro para cards */
-    border-radius: 8px; /* Cantos arredondados */
-    overflow: hidden; /* Corta conteúdo excedente */
-    transition: var(--transition); /* Transição suave */
-    cursor: pointer; /* Mostra clicável */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra sutil */
-}
-
-.movie-item:hover {
-    transform: scale(1.05); /* Leve zoom no hover */
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Sombra mais intensa */
-}
-
-.movie-item figure {
-    position: relative; /* Permite posicionamento absoluto */
-    margin: 0; /* Remove margem */
-}
-
-.movie-item img {
-    width: 100%; /* Usa toda largura */
-    height: 400px; /* Altura fixa para consistência */
-    object-fit: cover; /* Corta imagem para caber */
-    display: block; /* Remove espaço de linha */
-    transition: var(--transition); /* Transição suave */
-}
-
-.movie-item:hover img {
-    filter: brightness(0.8); /* Escurece imagem no hover */
-}
-
-.movie-item figcaption {
-    position: absolute; /* Posiciona sobre a imagem */
-    bottom: 0; /* Fixa na base */
-    left: 0; /* Alinha à esquerda */
-    right: 0; /* Alinha à direita */
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent); /* Gradiente escuro */
-    padding: 20px; /* Espaçamento interno */
-    opacity: 0; /* Inicialmente invisível */
-    transform: translateY(20px); /* Ajusta para animação */
-    transition: var(--transition); /* Animação suave */
-}
-
-.movie-item:hover figcaption {
-    opacity: 1; /* Torna visível no hover */
-    transform: translateY(0); /* Move para posição final */
-}
-
-.movie-item h3 {
-    font-size: 18px; /* Tamanho do título */
-    font-weight: 600; /* Semi-negrito */
-    margin-bottom: 8px; /* Espaço abaixo */
-    color: var(--light-text); /* Cor do texto */
-}
-
-.movie-item a {
-    display: inline-block; /* Comportamento de botão */
-    background-color: var(--netflix-red); /* Cor vermelha Netflix */
-    color: var(--light-text); /* Texto branco */
-    text-decoration: none; /* Remove sublinhado */
-    padding: 8px 16px; /* Espaçamento interno */
-    border-radius: 4px; /* Cantos arredondados */
-    font-size: 14px; /* Tamanho do texto */
-    font-weight: 500; /* Peso médio */
-    transition: var(--transition); /* Transição suave */
-}
-
-.movie-item a:hover {
-    background-color: #ff1212; /* Vermelho mais claro no hover */
-    transform: scale(1.05); /* Leve zoom */
-}
-
-/* Responsividade para Lista de Filmes */
-@media (max-width: 768px) {
-    .movies-list {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* Colunas menores */
-        gap: 15px; /* Gap reduzido */
+/* Desabilita hover em dispositivos touch (mobile) */
+@media (hover: none) and (pointer: coarse) {
+    .profile:hover {
+        transform: translateY(0); /* Sem elevação em touch */
     }
 
-    .movie-item img {
-        height: 320px; /* Altura menor em tablets */
+    .profile:hover img {
+        transform: scale(1); /* Sem zoom em touch */
+        filter: brightness(1); /* Sem escurecimento em touch */
+    }
+
+    .profile:hover figure {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); /* Sombra padrão em touch */
+    }
+
+    figcaption {
+        opacity: 1; /* Legenda visível por padrão em touch */
+        transform: translateY(0); /* Legenda na posição final */
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.4), transparent); /* Gradiente visível */
     }
 }
 
-@media (max-width: 480px) {
-    .movies-list {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Colunas ainda menores */
-        gap: 12px; /* Gap mínimo */
-    }
-
-    .movie-item img {
-        height: 280px; /* Altura compacta em mobile */
-    }
-
-    .movie-item h3 {
-        font-size: 16px; /* Título menor */
-    }
-
-    .movie-item a {
-        padding: 6px 12px; /* Botão menor */
-        font-size: 12px; /* Texto menor */
+/* Ativa transições suaves ao ativar elementos em mobile */
+@media (hover: none) {
+    .profile {
+        transition: transform 0.2s ease; /* Transição suave em devices touch */
     }
 }

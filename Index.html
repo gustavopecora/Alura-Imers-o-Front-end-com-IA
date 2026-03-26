@@ -15,125 +15,71 @@
 </head>
 <!-- Corpo da página onde todo o conteúdo visível é colocado -->
 <body>
+    <!-- Botão para alternar entre Dark Mode e Light Mode -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <!-- Ícone de lua para dark mode -->
+        <span class="theme-icon">🌙</span>
+    </button>
+    
     <!-- Conteúdo principal da página, agrupa o conteúdo central -->
     <main>
-        <!-- Seção para a seleção de perfis -->
-        <section>
-            <!-- Título principal da seção de perfis -->
-            <h1>Quem está assistindo?</h1>
-            <!-- Container que agrupa todos os perfis em um layout -->
-            <div class="container">
-                <!-- Artigo individual representando um perfil de usuário -->
-                <article class="profile">
-                    <!-- Figura que agrupa imagem e legenda do perfil -->
-                    <figure>
-                        <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
-                        <img src="assets/Perfil 1.jpg" alt="Imagem de uma mulher no estilo steampunk com a frase Perfil 1 embaixo">
-                        <!-- Legenda do perfil com o nome do usuário -->
-                        <figcaption>Jessica</figcaption>
-                    </figure>
-                </article>
-                <!-- Artigo individual representando um perfil de usuário -->
-                <article class="profile">
-                    <!-- Figura que agrupa imagem e legenda do perfil -->
-                    <figure>
-                        <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
-                        <img src="assets/Perfil 2.jpg" alt="Imagem de um homem no estilo steampunk com a frase Perfil 2 embaixo">
-                        <!-- Legenda do perfil com o nome do usuário -->
-                        <figcaption>Gustavo</figcaption>
-                    </figure>
-                </article>
-                <!-- Artigo individual representando um perfil de usuário -->
-                <article class="profile">
-                    <!-- Figura que agrupa imagem e legenda do perfil -->
-                    <figure>
-                        <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
-                        <img src="assets/Perfil 3.jpg" alt="Imagem de uma criança no estilo steampunk com a frase Perfil 3 embaixo">
-                        <!-- Legenda do perfil com o nome do usuário -->
-                        <figcaption>Thiego</figcaption>
-                    </figure>
-                </article>
-                <!-- Artigo individual representando um perfil de usuário -->
-                <article class="profile">
-                    <!-- Figura que agrupa imagem e legenda do perfil -->
-                    <figure>
-                        <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
-                        <img src="assets/Perfil 4.jpg" alt="Imagem de um idoso no estilo steampunk com a frase Perfil 4 embaixo">
-                        <!-- Legenda do perfil com o nome do usuário -->
-                        <figcaption>Marcelo</figcaption>
-                    </figure>
-                </article>
-            </div>
-        </section>
-        <!-- Seção para a lista de filmes -->
-        <section>
-            <!-- Título da seção de filmes -->
-            <h1>Lista de Filmes</h1>
-            <!-- Lista não ordenada de filmes com classe para estilização -->
-            <ul class="movies-list">
-                <!-- Item da lista representando um filme -->
-                <li class="movie-item">
-                    <!-- Figura que agrupa imagem e informações do filme -->
-                    <figure>
-                        <!-- Imagem da capa do filme com descrição alternativa -->
-                        <img src="assets filmes/Poderoso Chefao.jpg" alt="Capa do filme O Poderoso Chefão mostrando Marlon Brando">
-                        <!-- Legenda com título e link do filme -->
-                        <figcaption>
-                            <!-- Título do filme -->
-                            <h3>O Poderoso Chefão</h3>
-                            <!-- Link externo para a página do filme no IMDb, abre em nova aba -->
-                            <a href="https://www.imdb.com/title/tt0068646/" target="_blank">Ver no IMDb</a>
-                        </figcaption>
-                    </figure>
-                </li>
-                <!-- Item da lista representando um filme -->
-                <li class="movie-item">
-                    <!-- Figura que agrupa imagem e informações do filme -->
-                    <figure>
-                        <!-- Imagem da capa do filme com descrição alternativa -->
-                        <img src="assets filmes/Senhor dos aneis.jpg" alt="Capa do filme O Senhor dos Anéis: A Sociedade do Anel">
-                        <!-- Legenda com título e link do filme -->
-                        <figcaption>
-                            <!-- Título do filme -->
-                            <h3>O Senhor dos Anéis: A Sociedade do Anel</h3>
-                            <!-- Link externo para a página do filme no IMDb, abre em nova aba -->
-                            <a href="https://www.imdb.com/title/tt0120737/" target="_blank">Ver no IMDb</a>
-                        </figcaption>
-                    </figure>
-                </li>
-                <!-- Item da lista representando um filme -->
-                <li class="movie-item">
-                    <!-- Figura que agrupa imagem e informações do filme -->
-                    <figure>
-                        <!-- Imagem da capa do filme com descrição alternativa -->
-                        <img src="assets filmes/Cavaleiro das Trevas.jpeg" alt="Capa do filme O Cavaleiro das Trevas mostrando Batman">
-                        <!-- Legenda com título e link do filme -->
-                        <figcaption>
-                            <!-- Título do filme -->
-                            <h3>O Cavaleiro das Trevas</h3>
-                            <!-- Link externo para a página do filme no IMDb, abre em nova aba -->
-                            <a href="https://www.imdb.com/title/tt0468569/" target="_blank">Ver no IMDb</a>
-                        </figcaption>
-                    </figure>
-                </li>
-                <!-- Item da lista representando um filme -->
-                <li class="movie-item">
-                    <!-- Figura que agrupa imagem e informações do filme -->
-                    <figure>
-                        <!-- Imagem da capa do filme com descrição alternativa -->
-                        <img src="assets filmes/Lista de Schindler.jpg" alt="Capa do filme A Lista de Schindler">
-                        <!-- Legenda com título e link do filme -->
-                        <figcaption>
-                            <!-- Título do filme -->
-                            <h3>A Lista de Schindler</h3>
-                            <!-- Link externo para a página do filme no IMDb, abre em nova aba -->
-                            <a href="https://www.imdb.com/title/tt0108052/" target="_blank">Ver no IMDb</a>
-                        </figcaption>
-                    </figure>
-                </li>
-            </ul>
-        </section>
+        <!-- Lista não ordenada contendo as seções principais -->
+        <ul>
+            <!-- Item de lista para a seção de seleção de perfis -->
+            <li>
+                <!-- Seção para a seleção de perfis -->
+                <section>
+                    <!-- Título principal da seção de perfis -->
+                    <h1>Quem está assistindo?</h1>
+                    <!-- Lista ordenada que agrupa todos os perfis -->
+                    <ol class="container">
+                        <!-- Item de lista representando um perfil de usuário -->
+                        <li class="profile">
+                            <!-- Figura que agrupa imagem e legenda do perfil -->
+                            <figure>
+                                <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
+                                <img src="assets/Perfil 1.jpg" alt="Imagem de uma mulher no estilo steampunk com a frase Perfil 1 embaixo">
+                                <!-- Legenda do perfil com o nome do usuário -->
+                                <figcaption>Jessica</figcaption>
+                            </figure>
+                        </li>
+                        <!-- Item de lista representando um perfil de usuário -->
+                        <li class="profile">
+                            <!-- Figura que agrupa imagem e legenda do perfil -->
+                            <figure>
+                                <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
+                                <img src="assets/Perfil 2.jpg" alt="Imagem de um homem no estilo steampunk com a frase Perfil 2 embaixo">
+                                <!-- Legenda do perfil com o nome do usuário -->
+                                <figcaption>Gustavo</figcaption>
+                            </figure>
+                        </li>
+                        <!-- Item de lista representando um perfil de usuário -->
+                        <li class="profile">
+                            <!-- Figura que agrupa imagem e legenda do perfil -->
+                            <figure>
+                                <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
+                                <img src="assets/Perfil 3.jpg" alt="Imagem de uma criança no estilo steampunk com a frase Perfil 3 embaixo">
+                                <!-- Legenda do perfil com o nome do usuário -->
+                                <figcaption>Thiego</figcaption>
+                            </figure>
+                        </li>
+                        <!-- Item de lista representando um perfil de usuário -->
+                        <li class="profile">
+                            <!-- Figura que agrupa imagem e legenda do perfil -->
+                            <figure>
+                                <!-- Imagem do perfil com descrição alternativa para acessibilidade -->
+                                <img src="assets/Perfil 4.jpg" alt="Imagem de um idoso no estilo steampunk com a frase Perfil 4 embaixo">
+                                <!-- Legenda do perfil com o nome do usuário -->
+                                <figcaption>Marcelo</figcaption>
+                            </figure>
+                        </li>
+                    </ol>
+                </section>
+            </li>
+        </ul>
     </main>
 
+    <!-- Script para funcionalidade Dark/Light Mode -->
+    <script src="script.js"></script>
 </body>
 </html>

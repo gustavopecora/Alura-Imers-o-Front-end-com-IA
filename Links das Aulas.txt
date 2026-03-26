@@ -1,0 +1,18 @@
+Links da apresentação
+
+https://www.alura.com.br/artigos/html
+https://www.alura.com.br/artigos/css
+https://www.alura.com.br/artigos/html-css-e-js-definicoes
+https://www.alura.com.br/artigos/visualstudio-code-instalacao-teclas-de-atalho-plugins-e-integracoes-2
+https://www.alura.com.br/artigos/visualstudio-code-instalacao-teclas-de-atalho-plugins-e-integracoes-2
+
+Links da Aula 1
+
+https://www.alura.com.br/artigos/o-que-e-html-suas-tags-parte-5-atributos-elementos?srsltid=AfmBOopKpHqkQYzd-7lfzvW-Muq_Ss6_VEYMfFrsfiBcYs_dOV05LMKu
+https://www.alura.com.br/artigos/html?srsltid=AfmBOoriG7xv9uPAKIuXwO7wXYd3chgWBKwf6_AbSN6xAPz5UKVH2Tgy
+https://info.cern.ch/hypertext/WWW/TheProject.html
+https://pt.wikipedia.org/wiki/Tim_Berners-Lee
+
+Links da Aula 2
+
+https://www.alura.com.br/artigos/desenvolvedor-frontend
